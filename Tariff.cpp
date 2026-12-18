@@ -1,7 +1,7 @@
-#include "Tariff.h"
-
 #include <algorithm>
 #include <iostream>
+
+#include "Tariff.h"
 
 Tariff::Tariff(const std::string& name) : name(name) {}
 
