@@ -6,8 +6,6 @@
 /// Абстрактный базовый класс тарифа связи
 /// </summary>
 class Tariff {
- private:
-  std::string name;
 
  public:
   /// <summary>
@@ -43,15 +41,15 @@ class Tariff {
   /// Выводит название тарифа
   /// </summary>
   void printName() const;
+
+ private:
+  std::string name;
 };
 
 /// <summary>
 /// Тариф с оплатой каждой минуты разговора
 /// </summary>
 class MinuteTariff : public Tariff {
- private:
-  int n;
-  double p;
 
  public:
   /// <summary>
@@ -72,16 +70,17 @@ class MinuteTariff : public Tariff {
   /// </summary>
   /// <returns>Стоимость тарифа за месяц</returns>
   double value() const override;
+
+ private:
+  int n;
+  double p;
 };
 
 /// <summary>
 /// Пакетный тариф связи
 /// </summary>
 class PackageTariff : public Tariff {
- private:
-  double b;
-  int n;
-  double p;
+
 
  public:
   /// <summary>
@@ -103,16 +102,17 @@ class PackageTariff : public Tariff {
   /// </summary>
   /// <returns>Стоимость тарифа за месяц</returns>
   double value() const override;
+
+ private:
+  double b;
+  int n;
+  double p;
 };
 
 /// <summary>
 /// Интернет-тариф
 /// </summary>
 class InternetTariff : public Tariff {
- private:
-  double g;
-  double p;
-  double b;
 
  public:
   /// <summary>
@@ -134,4 +134,9 @@ class InternetTariff : public Tariff {
   /// </summary>
   /// <returns>Стоимость тарифа за месяц</returns>
   double value() const override;
+
+ private:
+  double g;
+  double p;
+  double b;
 };
