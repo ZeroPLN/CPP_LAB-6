@@ -1,44 +1,23 @@
-#include <algorithm>
-#include <cmath>
-#include <iostream>
-#include <stdexcept>
-
 #include "Tariff.h"
 
-/// <summary>
-/// Проверка на положительность и конечность параметра
-/// </summary>
-/// <param name="x">Входящий параметр</param>
-static void CheckPositive(double x) {
-  if (!std::isfinite(x) || x <= 0) {
-    throw std::invalid_argument("Значение должно быть положительным и конечным.");
-  }
-}
+#include <algorithm>
+#include <iostream>
 
-Tariff::Tariff(const std::string& name) : name(name) {
-  if (name.find_first_not_of(" \t\r\n") == std::string::npos) {
-    throw std::invalid_argument("Название не может быть пустым.");
-  }
-}
+Tariff::Tariff(const std::string& name) : name(name) {}
 
 const std::string& Tariff::getName() const {
   return name;
 }
 
-void Tariff::print() const {
+void Tariff::printName() const {
   std::cout << "Название: " << getName() << '\n';
 }
 
 MinuteTariff::MinuteTariff(const std::string& name, int n, double p)
-    : Tariff(name), n(n), p(p) {
-  if (n < 0) {
-    throw std::invalid_argument("Количество минут не может быть отрицательным.");
-  }
-  CheckPositive(p);
-}
+    : Tariff(name), n(n), p(p) {}
 
 void MinuteTariff::print() const {
-  Tariff::print();
+  printName();
   std::cout << "Тип: минутный\n"
     << "Минут: " << n << '\n'
     << "Цена минуты: " << p << " руб.\n";
@@ -49,16 +28,10 @@ double MinuteTariff::value() const {
 }
 
 PackageTariff::PackageTariff(const std::string& name, double b, int n, double p)
-    : Tariff(name), b(b), n(n), p(p) {
-  if (n < 0) {
-    throw std::invalid_argument("Количество минут не может быть отрицательным.");
-  }
-  CheckPositive(b);
-  CheckPositive(p);
-}
+    : Tariff(name), b(b), n(n), p(p) {}
 
 void PackageTariff::print() const {
-  Tariff::print();
+  printName();
   std::cout << "Тип: пакетный (включено 100 минут)\n"
     << "Абонентская плата: " << b << " руб.\n"
     << "Минут: " << n << '\n'
@@ -70,14 +43,10 @@ double PackageTariff::value() const {
 }
 
 InternetTariff::InternetTariff(const std::string& name, double g, double p, double b)
-    : Tariff(name), g(g), p(p), b(b) {
-  CheckPositive(g);
-  CheckPositive(p);
-  CheckPositive(b);
-}
+    : Tariff(name), g(g), p(p), b(b) {}
 
 void InternetTariff::print() const {
-  Tariff::print();
+  printName();
   std::cout << "Тип: интернет\n"
     << "Трафик: " << g << " ГБ\n"
     << "Цена за 1 ГБ: " << p << " руб.\n"
